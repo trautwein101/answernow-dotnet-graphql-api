@@ -18,5 +18,11 @@
 
         public DateTime DateUpdated { get; set; }
 
+        public bool CanEdit { get; set; }
+
+        public bool CanDelete { get; set; }
+
+        public string? OwnerUserName { get; set; }
+
     }
 }

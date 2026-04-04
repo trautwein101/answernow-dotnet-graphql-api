@@ -16,10 +16,15 @@ namespace AnswerNowLite.Data.Repositories
 
         public async Task<List<QuestionEntity>> GetAllAsync()
         {
-            return await _dbContext.Questions
-                    .AsNoTracking()
-                    .ToListAsync();
 
+            var cutoffDate = DateTime.UtcNow.AddDays(-90);
+
+            return await _dbContext.Questions
+                .AsNoTracking()
+                .Include(q => q.User)
+                .Where(q => !q.IsDeleted && q.DateCreated >= cutoffDate)
+                .OrderByDescending(q => q.DateCreated)
+                .ToListAsync();
         }
 
 
@@ -67,6 +72,13 @@ namespace AnswerNowLite.Data.Repositories
             return true;
         }
 
+        public IQueryable<QuestionEntity> GetQueryable()
+        {
+            return _dbContext.Questions
+                .AsNoTracking()
+                .Include(q => q.User)
+                .AsQueryable();
+        }
 
     }
 }

@@ -14,8 +14,7 @@ namespace AnswerNowLite.Api.GraphQL.Mutations
             var dto = new CreateQuestionDto
             {
                 Title = input.Title,
-                Body = input.Body,
-                UserId = input.UserId
+                Body = input.Body
             };
 
             return await questionService.CreateQuestionAsync(dto);

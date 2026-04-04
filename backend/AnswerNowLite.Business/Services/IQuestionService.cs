@@ -14,5 +14,7 @@ namespace AnswerNowLite.Business.Services
 
         Task<bool> DeleteQuestionAsync(int id);
 
+        Task<PagedResult<QuestionDto>> GetPagedQuestionsAsync(int pageNumber, int pageSize);
+
     }
 }

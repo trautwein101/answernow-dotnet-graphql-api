@@ -5,7 +5,6 @@
     <Project Path="backend/AnswerNowLite.Data/AnswerNowLite.Data.csproj" />
   </Folder>
   <Folder Name="/Solution Items/">
-    <File Path=".gitignore.txt" />
     <File Path="README.md" />
   </Folder>
 </Solution>

@@ -19,5 +19,7 @@ namespace AnswerNowLite.Data.Entities
 
         public DateTime DateUpdated { get; set; }
 
+        public UserEntity? User { get; set; }
+
     }
 }

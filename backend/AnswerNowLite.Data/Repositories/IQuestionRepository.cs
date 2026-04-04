@@ -8,7 +8,9 @@ namespace AnswerNowLite.Data.Repositories
         Task<QuestionEntity?> GetByIdAsync(int id);
         Task<QuestionEntity> CreateAsync(QuestionEntity question);
         Task<QuestionEntity> UpdateAsync(QuestionEntity question);
+        IQueryable<QuestionEntity> GetQueryable();
         Task<bool> DeleteAsync(int id);
+
 
     }
 }
